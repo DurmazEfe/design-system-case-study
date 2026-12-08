@@ -14,6 +14,22 @@ h3 {
   font-size: 1rem;
 }
 
+.showcase-nav {
+  display: flex;
+  gap: var(--ds-space-4);
+  margin-block-end: var(--ds-space-4);
+}
+
+.showcase-nav a,
+a[dsCardFooter] {
+  color: var(--ds-action);
+
+  &:focus-visible {
+    outline: 2px solid var(--ds-focus);
+    outline-offset: 2px;
+  }
+}
+
 .intro p,
 .notes li {
   color: var(--ds-text-muted);
@@ -117,4 +133,32 @@ h3 {
 .notes ul {
   margin-block: 0;
   padding-inline-start: var(--ds-space-5);
+}
+
+.card-examples {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  align-items: start;
+  gap: var(--ds-space-4);
+  margin-block-start: var(--ds-space-4);
+
+  [dsCardHeader] {
+    margin: 0;
+    font-size: 1.125rem;
+  }
+
+  p {
+    margin: 0;
+    color: var(--ds-text-muted);
+    line-height: 1.55;
+  }
+
+  .card-copy {
+    display: grid;
+    gap: var(--ds-space-3);
+  }
+
+  .compact-card {
+    max-inline-size: 20rem;
+  }
 }

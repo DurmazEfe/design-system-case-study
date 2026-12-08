@@ -1,5 +1,6 @@
 import { Component, signal } from '@angular/core';
 import { AlertComponent, type AlertVariant } from '../design-system/alert/alert.component';
+import { CardComponent } from '../design-system/card/card.component';
 
 const PREVIEW_OPTIONS = [
   { key: 'title', label: 'Title' },
@@ -13,7 +14,7 @@ type PreviewOption = (typeof PREVIEW_OPTIONS)[number]['key'];
 
 @Component({
   selector: 'app-showcase',
-  imports: [AlertComponent],
+  imports: [AlertComponent, CardComponent],
   templateUrl: './showcase.component.html',
   styleUrl: './showcase.component.scss',
 })
@@ -58,6 +59,7 @@ export class ShowcaseComponent {
   ];
   protected readonly dismissedPreviews = signal<readonly string[]>([]);
   protected readonly showError = signal(true);
+  protected readonly showTrailAlert = signal(true);
   protected readonly paymentStatus = signal(
     'Your new payment method will be used for future purchases.',
   );
@@ -79,5 +81,10 @@ export class ShowcaseComponent {
   protected dismissPreview(id: string, restoreButton: HTMLButtonElement): void {
     this.dismissedPreviews.update(dismissed => [...dismissed, id]);
     restoreButton.focus();
+  }
+
+  protected dismissTrailAlert(returnFocus: HTMLButtonElement): void {
+    this.showTrailAlert.set(false);
+    returnFocus.focus();
   }
 }

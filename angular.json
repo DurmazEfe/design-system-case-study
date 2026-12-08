@@ -24,7 +24,14 @@
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
-            "assets": [{ "glob": "design-spec.html", "input": "spec", "output": "spec" }],
+            "assets": [
+              { "glob": "design-spec.html", "input": "spec", "output": "spec" },
+              {
+                "glob": "lakeside-cabin.jpg",
+                "input": "src/app/showcase/assets",
+                "output": "assets/showcase"
+              }
+            ],
             "styles": ["src/styles.scss"]
           },
           "configurations": {
