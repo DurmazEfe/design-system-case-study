@@ -1,32 +1,103 @@
-<section class="intro">
-  <p class="kicker">START HERE</p>
-  <h2>Implement <code>ds-alert</code> and a Card component</h2>
-  <p>
-    The box below is intentionally only a placeholder. Use the design specification in
-    <code>spec/design-spec.html</code> for the Alert and evolve its API as you see fit. The Card
-    has no specification or starter code — its structure and API are up to you.
-  </p>
+<section class="intro" aria-labelledby="alert-heading">
+  <h2 id="alert-heading">Alert</h2>
+  <p>Use an Alert for a short message that gives people context or a next step.</p>
 </section>
 
-<section class="canvas" aria-label="Component examples">
-  <div class="canvas-label">CURRENT STARTER</div>
-  <ds-alert title="Payment method expiring" [dismissible]="true" />
+<section class="canvas" aria-labelledby="variants-heading">
+  <h3 id="variants-heading">Variants and actions</h3>
+  <div class="examples">
+    <ds-alert title="Alert design reference">
+      <span dsAlertBody>See the handoff for anatomy, spacing, and behavior.</span>
+      <a dsAlertAction href="/spec/design-spec.html">Open the design specification</a>
+    </ds-alert>
+
+    <ds-alert variant="success" title="Payment method updated" announcement="polite">
+      <span dsAlertBody>{{ paymentStatus() }}</span>
+    </ds-alert>
+
+    @if (showError()) {
+      <ds-alert
+        variant="error"
+        title="We couldn’t save your changes"
+        [dismissible]="true"
+        (dismissed)="dismissError(showErrorButton)"
+      >
+        <span dsAlertBody>Check your connection and try again.</span>
+        <button dsAlertAction type="button" (click)="retryPayment(showErrorButton)">
+          Retry payment update
+        </button>
+      </ds-alert>
+    }
+    <button #showErrorButton class="example-control" type="button" (click)="showError.set(true)">
+      Show error example
+    </button>
+  </div>
 </section>
 
-<section class="notes">
-  <div>
-    <strong>Expected showcase</strong>
-    <p>
-      Replace or extend this page with representative examples for variants, content, actions,
-      brands, and responsive behavior — including at least one Card that contains an Alert.
-    </p>
+<section class="canvas" aria-labelledby="preview-heading">
+  <h3 id="preview-heading">Responsive preview</h3>
+  @let options = previewOptions();
+  <fieldset class="preview-controls">
+    <legend>Show in all previews</legend>
+    <div class="preview-control-row">
+      @for (control of previewControls; track control.key) {
+        <label>
+          <input
+            #checkbox
+            type="checkbox"
+            [name]="control.key"
+            [checked]="options[control.key]"
+            (change)="setPreviewOption(control.key, checkbox.checked)"
+          />
+          {{ control.label }}
+        </label>
+      }
+    </div>
+  </fieldset>
+  <button #restoreButton class="example-control" type="button" (click)="dismissedPreviews.set([])">
+    Restore dismissed previews
+  </button>
+
+  <div class="preview-grid">
+    @for (layout of previewLayouts; track layout.id) {
+      <div class="preview-column" [class.preview-column--compact]="layout.id === 'compact'">
+        <h4>{{ layout.label }}</h4>
+        @for (example of previewVariants; track example.variant) {
+          @let previewId = layout.id + '-' + example.variant;
+          <div class="preview-example" [attr.data-preview]="previewId">
+            <h5>{{ example.variant }}</h5>
+            @if (dismissedPreviews().includes(previewId)) {
+              <p>Alert dismissed</p>
+            } @else {
+              <ds-alert
+                [variant]="example.variant"
+                [title]="options.title ? example.title : undefined"
+                [showIcon]="options.icon"
+                [dismissible]="options.dismiss"
+                [dismissLabel]="'Dismiss ' + example.variant + ' alert in ' + layout.label.toLowerCase()"
+                (dismissed)="dismissPreview(previewId, restoreButton)"
+              >
+                @if (options.body) {
+                  <span dsAlertBody>{{ example.body }}</span>
+                }
+                @if (options.action) {
+                  <a dsAlertAction href="#usage-heading">See Alert usage</a>
+                }
+              </ds-alert>
+            }
+          </div>
+        }
+      </div>
+    }
   </div>
-  <div>
-    <strong>Specification</strong>
-    <p>
-      <a href="/spec/design-spec.html" target="_blank" rel="noreferrer"
-        >Open the Figma-like design spec</a
-      > for the Alert component.
-    </p>
-  </div>
+</section>
+
+<section class="notes" aria-labelledby="usage-heading">
+  <h3 id="usage-heading">Using <code>ds-alert</code></h3>
+  <ul>
+    <li>Supply an optional <code>title</code> and project the message with <code>dsAlertBody</code>.</li>
+    <li>Project one native link or button with <code>dsAlertAction</code>.</li>
+    <li>Enable <code>dismissible</code> and handle <code>dismissed</code> to remove the Alert and return focus.</li>
+    <li>Set <code>announcement</code> to <code>polite</code> or <code>assertive</code> before updating a mounted Alert.</li>
+  </ul>
 </section>
