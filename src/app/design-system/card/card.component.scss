@@ -1,4 +1,4 @@
-:host {
+ds-card {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   min-inline-size: 0;
@@ -8,13 +8,58 @@
   border-radius: var(--ds-radius-md);
   background: var(--ds-surface);
   color: var(--ds-text);
-}
 
-.card__section {
-  padding-inline: var(--ds-space-5);
-  overflow-wrap: anywhere;
+  &:has(> .ds-card__header > .ds-card__media:not(:empty)) {
+    padding-block-start: 0;
+  }
 
-  &:empty {
-    display: none;
+  > .ds-card__header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ds-space-4);
+
+    &:not(:has(> :not(:empty))) {
+      display: none;
+    }
+
+    > .ds-card__media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      border-start-start-radius: max(0px, calc(var(--ds-radius-md) - 1px));
+      border-start-end-radius: max(0px, calc(var(--ds-radius-md) - 1px));
+
+      &:empty {
+        display: none;
+      }
+
+      > :is(img, picture) {
+        position: absolute;
+        inset: 0;
+      }
+
+      > :is(img, picture),
+      > picture > img {
+        display: block;
+        inline-size: 100%;
+        block-size: 100%;
+      }
+
+      > img,
+      > picture > img {
+        object-fit: cover;
+        object-position: center;
+      }
+    }
+  }
+
+  > .ds-card__section,
+  > .ds-card__header > .ds-card__section {
+    padding-inline: var(--ds-space-5);
+    overflow-wrap: anywhere;
+
+    &:empty {
+      display: none;
+    }
   }
 }

@@ -1,9 +1,14 @@
-<div class="card__section">
-  <ng-content select="[dsCardHeader]" />
+<div class="ds-card__header">
+  <div class="ds-card__media">
+    <ng-content select="[dsCardImage]" />
+  </div>
+  <div class="ds-card__section">
+    <ng-content select="[dsCardHeader]" />
+  </div>
 </div>
-<div class="card__section">
+<div class="ds-card__section">
   <ng-content select="[dsCardBody]" />
 </div>
-<div class="card__section">
+<div class="ds-card__section">
   <ng-content select="[dsCardFooter]" />
 </div>
