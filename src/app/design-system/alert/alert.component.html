@@ -1,11 +1,36 @@
-<!--
-  Intentionally incomplete starter implementation.
-  Replace this markup as part of the exercise.
--->
-<div class="alert-placeholder" [attr.data-variant]="variant()">
-  <strong>{{ title() || 'Alert component not implemented yet' }}</strong>
-  <p>Use the design specification to implement this component.</p>
+<div class="ds-alert" [attr.data-variant]="variant()">
+  @if (showIcon()) {
+    <span class="ds-alert__icon" aria-hidden="true">
+      @switch (variant()) {
+        @case ('info') { i }
+        @case ('success') { ✓ }
+        @default { ! }
+      }
+    </span>
+  }
+
+  <div class="ds-alert__content">
+    <div
+      class="ds-alert__message"
+      [attr.aria-live]="announcement() === 'off' ? null : announcement()"
+      [attr.aria-atomic]="announcement() === 'off' ? null : 'true'"
+    >
+      @if (title(); as alertTitle) {
+        <div class="ds-alert__title">{{ alertTitle }}</div>
+      }
+      <div class="ds-alert__body"><ng-content select="[dsAlertBody]" /></div>
+    </div>
+    <div class="ds-alert__action"><ng-content select="[dsAlertAction]" /></div>
+  </div>
+
   @if (dismissible()) {
-    <button type="button" (click)="dismissed.emit()">Dismiss</button>
+    <button
+      class="ds-alert__dismiss"
+      type="button"
+      [attr.aria-label]="dismissLabel()"
+      (click)="dismissed.emit()"
+    >
+      <span aria-hidden="true">×</span>
+    </button>
   }
 </div>
