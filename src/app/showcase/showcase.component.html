@@ -1,3 +1,8 @@
+<nav class="showcase-nav" aria-label="Component examples">
+  <a href="#alert-heading">Alert</a>
+  <a href="#card-heading">Card</a>
+</nav>
+
 <section class="intro" aria-labelledby="alert-heading">
   <h2 id="alert-heading">Alert</h2>
   <p>Use an Alert for a short message that gives people context or a next step.</p>
@@ -100,4 +105,84 @@
     <li>Enable <code>dismissible</code> and handle <code>dismissed</code> to remove the Alert and return focus.</li>
     <li>Set <code>announcement</code> to <code>polite</code> or <code>assertive</code> before updating a mounted Alert.</li>
   </ul>
+</section>
+
+<section class="canvas" aria-labelledby="card-heading">
+  <h2 id="card-heading">Card</h2>
+  <div class="card-examples">
+    <ds-card>
+      <img
+        dsCardImage
+        src="assets/showcase/lakeside-cabin.jpg"
+        width="960"
+        height="540"
+        alt="Wooden cabin beside a lake, surrounded by pine trees"
+      />
+      <h3 dsCardHeader>Lakeside cabin</h3>
+      <p dsCardBody>A two-night stay with lake views and access to the west trail.</p>
+      <a dsCardFooter href="#arrival-details">View arrival details</a>
+    </ds-card>
+
+    <ds-card>
+      <h3 dsCardHeader id="arrival-details">Arrival and departure</h3>
+      <div dsCardBody class="card-copy">
+        <p>Check in after 3 pm. Follow the west trail from the main parking area to the cabin.</p>
+        <p>Check out by 11 am and return the key to the lockbox.</p>
+      </div>
+      <p dsCardFooter>Self check-in is available throughout your stay.</p>
+    </ds-card>
+
+    <ds-card class="compact-card">
+      <h3 dsCardHeader>Trail access</h3>
+      <div dsCardBody class="card-copy">
+        <p>Check the route before heading to the cabin.</p>
+        <div id="trail-notice" [hidden]="!showTrailAlert()">
+          @if (showTrailAlert()) {
+            <ds-alert
+              variant="warning"
+              title="East trail closed"
+              [dismissible]="true"
+              dismissLabel="Dismiss trail notice"
+              (dismissed)="dismissTrailAlert(trailNoticeButton)"
+            >
+              <span dsAlertBody>
+                The east trail is closed through Sunday. Use the west trail instead.
+              </span>
+              <a dsAlertAction href="#arrival-details">See arrival details</a>
+            </ds-alert>
+          }
+        </div>
+      </div>
+      <button
+        dsCardFooter
+        #trailNoticeButton
+        class="example-control"
+        type="button"
+        aria-controls="trail-notice"
+        [attr.aria-expanded]="showTrailAlert()"
+        (click)="showTrailAlert.set(!showTrailAlert())"
+      >
+        Trail notice
+      </button>
+    </ds-card>
+
+    <ds-card>
+      <img
+        dsCardImage
+        src="assets/showcase/lakeside-cabin.jpg"
+        width="960"
+        height="540"
+        alt=""
+      />
+      <h3 dsCardHeader>Lakeside weekend</h3>
+      <div dsCardBody class="card-copy">
+        <p>Your two-night stay includes self check-in from 3 pm.</p>
+        <ds-alert variant="info" title="Use the west trail">
+          <span dsAlertBody>Follow the west trail from the main parking area to the cabin.</span>
+          <a dsAlertAction href="#arrival-details">Check arrival details</a>
+        </ds-alert>
+      </div>
+      <p dsCardFooter>Pack a flashlight if you plan to arrive after dark.</p>
+    </ds-card>
+  </div>
 </section>
