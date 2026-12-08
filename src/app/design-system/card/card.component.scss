@@ -1,0 +1,20 @@
+:host {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  gap: var(--ds-space-4);
+  padding-block: var(--ds-space-5);
+  border: 1px solid color-mix(in srgb, var(--ds-text) 16%, transparent);
+  border-radius: var(--ds-radius-md);
+  background: var(--ds-surface);
+  color: var(--ds-text);
+}
+
+.card__section {
+  padding-inline: var(--ds-space-5);
+  overflow-wrap: anywhere;
+
+  &:empty {
+    display: none;
+  }
+}
